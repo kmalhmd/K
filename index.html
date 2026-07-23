@@ -1,0 +1,112 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام كمال حمد</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial;
+            background: #f5f5f5;
+            margin: 20px;
+            text-align: right;
+        }
+        h2 {
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 5px;
+            color: #333;
+        }
+        input[type="text"], input[type="password"] {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+        input[type="submit"], button {
+            padding: 8px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover, button:hover {
+            background: #45a049;
+        }
+        .section {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        #productList {
+            margin-top: 10px;
+        }
+        #productList li {
+            background: #e8f5e9;
+            padding: 5px;
+            margin: 3px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="section">
+        <h2>الرئيسية</h2>
+        <p>مرحبا بك في نظام كمال حمد</p>
+    </div>
+
+    <div class="section">
+        <h2>تسجيل الدخول</h2>
+        <form onsubmit="login(event)">
+            <input type="text" id="username" placeholder="اسم المستخدم" required>
+            <input type="password" id="password" placeholder="كلمة المرور" required>
+            <input type="submit" value="دخول">
+        </form>
+        <p id="loginMsg"></p>
+    </div>
+
+    <div class="section">
+        <h2>لوحة التحكم</h2>
+        <p>هنا تظهر ادوات الادارة.</p>
+        <button onclick="alert('مرحبا يا ' + localStorage.getItem('user'))">عرض المستخدم</button>
+    </div>
+
+    <div class="section">
+        <h2>شاشة المبيعات</h2>
+        <input type="text" id="productName" placeholder="اسم المنتج">
+        <button onclick="addProduct()">اضافة للبيع</button>
+        
+        <h3>المنتجات المضافة:</h3>
+        <ul id="productList"></ul>
+    </div>
+
+<script>
+    function login(e) {
+        e.preventDefault();
+        let user = document.getElementById('username').value;
+        localStorage.setItem('user', user);
+        document.getElementById('loginMsg').innerHTML = "تم تسجيل الدخول بنجاح ✅ مرحبا " + user;
+    }
+
+    function addProduct() {
+        let product = document.getElementById('productName').value;
+        if(product == "") {
+            alert("اكتب اسم المنتج اول");
+            return;
+        }
+        let list = document.getElementById('productList');
+        let li = document.createElement('li');
+        li.innerText = product;
+        list.appendChild(li);
+        document.getElementById('productName').value = "";
+    }
+</script>
+
+</body>
+</html>
